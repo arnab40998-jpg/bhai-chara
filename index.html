@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Thank You, My Friends</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+    * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    min-height:100vh; display:flex; justify-content:center; align-items:center;
+    text-align:center; font-family:'Poppins',sans-serif; color:white;
+    background:linear-gradient(135deg,#001f5c,#0057d9,#00a8ff);
+    overflow:hidden; padding:20px;
+  }
+  .emoji { width:1.1em; height:1.1em; vertical-align:-0.15em; }
+
+  .bubble {
+    position:absolute; bottom:-80px; border-radius:50%;
+    background:rgba(255,255,255,.18);
+    border:1px solid rgba(255,255,255,.45);
+    pointer-events:none; z-index:0;
+    animation:rise linear infinite;
+  }
+  @keyframes rise {
+    from { transform:translateY(0) translateX(0); }
+    to { transform:translateY(-120vh) translateX(45px); }
+  }
+  .floatItem {
+    position:absolute; bottom:-80px; pointer-events:none; z-index:0;
+    animation:rise linear infinite; opacity:.95;
+  }
+
+  .screen {
+    display:none; position:relative; z-index:2; max-width:760px; width:100%;
+    background:rgba(255,255,255,.10);
+    border:1px solid rgba(255,255,255,.35); border-radius:28px;
+    padding:42px 30px; backdrop-filter:blur(10px);
+    box-shadow:0 0 45px rgba(0,40,120,.45);
+  }
+  .screen.active { display:block; animation:fadeIn .9s ease; }
+  @keyframes fadeIn {
+    from { opacity:0; transform:translateY(30px) scale(.96); }
+    to { opacity:1; transform:none; }
+  }
+
+  .small {
+    font-family:'Great Vibes',cursive;
+    font-size:clamp(36px,7vw,54px); color:#ffe66d;
+  }
+  h1 {
+    font-family:'Great Vibes',cursive; font-weight:normal;
+    font-size:clamp(54px,12vw,105px); line-height:1.2;
+    background:linear-gradient(90deg,#ffffff,#ffe66d,#ffb6d9);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+    margin:8px 0 18px;
+  }
+  h2 { font-size:clamp(26px,6vw,42px); margin-bottom:16px; }
+  p {
+    font-size:clamp(15px,3.8vw,20px); font-weight:300;
+    line-height:1.85; margin:14px 0;
+  }
+  button {
+    margin-top:24px; padding:16px 38px; font-size:20px; font-weight:600;
+    font-family:'Poppins',sans-serif; border:none; border-radius:50px;
+    background:linear-gradient(90deg,#ffd700,#ff6ec7); color:white;
+    cursor:pointer; box-shadow:0 0 30px rgba(255,110,199,.65);
+    animation:pulse 1.2s infinite alternate;
+  }
+  @keyframes pulse { from{transform:scale(1);} to{transform:scale(1.07);} }
+
+  #heartGame {
+    position:relative; height:300px; margin-top:20px;
+    background:rgba(0,30,90,.28); border-radius:22px; overflow:hidden;
+  }
+  .tapHeart {
+    position:absolute; width:58px; cursor:pointer; z-index:3;
+    animation:heartPulse .7s infinite alternate;
+    filter:drop-shadow(0 0 12px rgba(255,110,199,.9));
+  }
+  @keyframes heartPulse {
+    from { transform:scale(1) rotate(-6deg); }
+    to { transform:scale(1.22) rotate(6deg); }
+  }
+  #heartCount { font-size:22px; font-weight:600; color:#ffe66d; }
+
+  .sign {
+    margin-top:28px; font-family:'Great Vibes',cursive;
+    font-size:clamp(32px,6vw,46px); color:#ffb6d9;
+  }
+</style>
+</head>
+<body>
+
+<!-- Step 1 -->
+<div class="screen active" id="step1">
+  <div class="small">For My Friends</div>
+  <h1>Ekta Surprise Ache</h1>
+  <p>2026 sesh howar age, tomader jonno kichu bolte chai...</p>
+  <button onclick="goStep(2)">
+    <img class="emoji" src="https://emojicdn.elk.sh/💌?style=apple" alt=""> Bhetore Jao
+  </button>
+</div>
+
+<!-- Step 2 -->
+<div class="screen" id="step2">
+  <h2>Wait wait... <img class="emoji" src="https://emojicdn.elk.sh/👀?style=apple" alt=""></h2>
+  <p>
+    Eto sohoje peye jaba naki?
+    Age bolo, 2026-e amra kotota moja korechi?
+  </p>
+  <button onclick="goStep(3)">Onek Onek Moja! <img class="emoji" src="https://emojicdn.elk.sh/🥳?style=apple" alt=""></button>
+  <br>
+  <button onclick="goStep(3)">Aro Beshi Moja! <img class="emoji" src="https://emojicdn.elk.sh/🔥?style=apple" alt=""></button>
+</div>
+
+<!-- Step 3 -->
+<div class="screen" id="step3">
+  <h2>Ekta Choto Game <img class="emoji" src="https://emojicdn.elk.sh/🎮?style=apple" alt=""></h2>
+  <p>Screen-e 5 ta heart-e click koro, taholei asol surprise khulbe!</p>
+  <div id="heartCount">Heart: 0 / 5</div>
+  <div id="heartGame"></div>
+</div>
+
+<!-- Step 4: Final Card -->
+<div class="screen" id="step4">
+  <div class="small">Thank You <img class="emoji" src="https://emojicdn.elk.sh/✨?style=apple" alt=""></div>
+  <h1>My Dear Friends</h1>
+
+  <p>
+    2026 sal ta amar jonno eto sundor hoto na,
+    jodi tomra amar pase na thakte.
+    <img class="emoji" src="https://emojicdn.elk.sh/🥹?style=apple" alt="">
+  </p>
+  <p>
+    Hasi, adda, ghora, paglami, ar kharap somoye pase thaka,
+    sob kichur jonno tomader onek onek thank you.
+    Tomader jonnoi sadharon din gulo o special hoye geche.
+    <img class="emoji" src="https://emojicdn.elk.sh/💖?style=apple" alt="">
+  </p>
+  <p>
+    Asha kori 2027-eo amra emon bhabei ekshathe thakbo,
+    aro hasbo, aro ghure berabo, ar aro onek sundor smriti banabo.
+    <img class="emoji" src="https://emojicdn.elk.sh/🌸?style=apple" alt="">
+    <img class="emoji" src="https://emojicdn.elk.sh/🎉?style=apple" alt="">
+  </p>
+  <p>
+    Tomra sudhu amar bondhu na, tomra amar family.
+    <img class="emoji" src="https://emojicdn.elk.sh/🫂?style=apple" alt="">
+  </p>
+
+  <div class="sign">
+    With lots of love, Arnab
+    <img class="emoji" src="https://emojicdn.elk.sh/❤️?style=apple" alt="">
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+<script>
+  // Blue background-e bubble
+  for (let i = 0; i < 35; i++) {
+    const bubble = document.createElement('div');
+    bubble.className = 'bubble';
+    const size = Math.random() * 45 + 12;
+    bubble.style.width = size + 'px';
+    bubble.style.height = size + 'px';
+    bubble.style.left = Math.random() * 100 + 'vw';
+    bubble.style.animationDuration = (Math.random() * 7 + 7) + 's';
+    bubble.style.animationDelay = (Math.random() * 8) + 's';
+    document.body.appendChild(bubble);
+  }
+
+  // Pichone heart, phul, tara urbe
+  const items = ['💙','💖','🌸','✨','⭐','🫧'];
+  for (let i = 0; i < 28; i++) {
+    const img = document.createElement('img');
+    img.src = 'https://emojicdn.elk.sh/' + items[Math.floor(Math.random()*items.length)] + '?style=apple';
+    img.className = 'floatItem';
+    img.style.width = (Math.random()*28 + 20) + 'px';
+    img.style.left = Math.random()*100 + 'vw';
+    img.style.animationDuration = (Math.random()*7 + 7) + 's';
+    img.style.animationDelay = (Math.random()*8) + 's';
+    document.body.appendChild(img);
+  }
+
+  let heartsClicked = 0;
+  let gameStarted = false;
+
+  function goStep(step) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.getElementById('step' + step).classList.add('active');
+
+    confetti({ particleCount:90, spread:80, origin:{ y:.65 } });
+
+    if (step === 3 && !gameStarted) {
+      gameStarted = true;
+      makeHearts();
+    }
+  }
+
+  function makeHearts() {
+    const game = document.getElementById('heartGame');
+    const hearts = ['💖','💙','💗','❤️','💜'];
+
+    hearts.forEach((heart) => {
+      const img = document.createElement('img');
+      img.src = 'https://emojicdn.elk.sh/' + heart + '?style=apple';
+      img.className = 'tapHeart';
+      img.style.left = (Math.random() * 78 + 4) + '%';
+      img.style.top = (Math.random() * 72 + 5) + '%';
+
+      img.onclick = function() {
+        img.remove();
+        heartsClicked++;
+        document.getElementById('heartCount').textContent =
+          'Heart: ' + heartsClicked + ' / 5';
+
+        confetti({ particleCount:45, spread:65, origin:{ y:.6 } });
+
+        if (heartsClicked === 5) {
+          setTimeout(() => {
+            goStep(4);
+            confetti({ particleCount:300, spread:140, origin:{ y:.6 } });
+            setTimeout(() => confetti({ particleCount:170, angle:60, spread:90, origin:{ x:0 } }), 300);
+            setTimeout(() => confetti({ particleCount:170, angle:120, spread:90, origin:{ x:1 } }), 600);
+          }, 500);
+        }
+      };
+
+      game.appendChild(img);
+    });
+  }
+</script>
+</body>
+</html>
