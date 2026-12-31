@@ -11,12 +11,12 @@
     min-height:100vh; display:flex; justify-content:center; align-items:center;
     text-align:center; font-family:'Poppins',sans-serif; color:white;
     background:linear-gradient(135deg,#001f5c,#0057d9,#00a8ff);
-    overflow:hidden; padding:20px;
+    overflow-x:hidden; padding:20px;
   }
   .emoji { width:1.1em; height:1.1em; vertical-align:-0.15em; }
 
   .bubble {
-    position:absolute; bottom:-80px; border-radius:50%;
+    position:fixed; bottom:-80px; border-radius:50%;
     background:rgba(255,255,255,.18);
     border:1px solid rgba(255,255,255,.45);
     pointer-events:none; z-index:0;
@@ -27,7 +27,7 @@
     to { transform:translateY(-120vh) translateX(45px); }
   }
   .floatItem {
-    position:absolute; bottom:-80px; pointer-events:none; z-index:0;
+    position:fixed; bottom:-80px; pointer-events:none; z-index:0;
     animation:rise linear infinite; opacity:.95;
   }
 
@@ -37,6 +37,7 @@
     border:1px solid rgba(255,255,255,.35); border-radius:28px;
     padding:42px 30px; backdrop-filter:blur(10px);
     box-shadow:0 0 45px rgba(0,40,120,.45);
+    margin:20px 0;
   }
   .screen.active { display:block; animation:fadeIn .9s ease; }
   @keyframes fadeIn {
@@ -60,6 +61,18 @@
     font-size:clamp(15px,3.8vw,20px); font-weight:300;
     line-height:1.85; margin:14px 0;
   }
+
+  /* Photo-r style */
+  .photo {
+    width:100%;
+    max-width:420px;
+    border-radius:22px;
+    margin:20px auto;
+    display:block;
+    border:3px solid rgba(255,255,255,.55);
+    box-shadow:0 0 30px rgba(0,0,0,.35);
+  }
+
   button {
     margin-top:24px; padding:16px 38px; font-size:20px; font-weight:600;
     font-family:'Poppins',sans-serif; border:none; border-radius:50px;
@@ -132,6 +145,10 @@
     jodi tomra amar pase na thakte.
     <img class="emoji" src="https://emojicdn.elk.sh/🥹?style=apple" alt="">
   </p>
+
+  <!-- Wish line-er niche photo -->
+  <img src="988680924532279323.jpg" alt="Our Photo" class="photo">
+
   <p>
     Hasi, adda, ghora, paglami, ar kharap somoye pase thaka,
     sob kichur jonno tomader onek onek thank you.
@@ -157,7 +174,6 @@
 
 <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
 <script>
-  // Blue background-e bubble
   for (let i = 0; i < 35; i++) {
     const bubble = document.createElement('div');
     bubble.className = 'bubble';
@@ -170,7 +186,6 @@
     document.body.appendChild(bubble);
   }
 
-  // Pichone heart, phul, tara urbe
   const items = ['💙','💖','🌸','✨','⭐','🫧'];
   for (let i = 0; i < 28; i++) {
     const img = document.createElement('img');
@@ -189,7 +204,7 @@
   function goStep(step) {
     document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
     document.getElementById('step' + step).classList.add('active');
-
+    window.scrollTo(0, 0);
     confetti({ particleCount:90, spread:80, origin:{ y:.65 } });
 
     if (step === 3 && !gameStarted) {
@@ -214,7 +229,6 @@
         heartsClicked++;
         document.getElementById('heartCount').textContent =
           'Heart: ' + heartsClicked + ' / 5';
-
         confetti({ particleCount:45, spread:65, origin:{ y:.6 } });
 
         if (heartsClicked === 5) {
@@ -226,7 +240,6 @@
           }, 500);
         }
       };
-
       game.appendChild(img);
     });
   }
