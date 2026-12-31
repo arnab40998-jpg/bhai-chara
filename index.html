@@ -15,6 +15,15 @@
   }
   .emoji { width:1.1em; height:1.1em; vertical-align:-0.15em; }
 
+  #musicBtn {
+    position:fixed; top:18px; left:18px; z-index:10;
+    width:56px; height:56px; border-radius:50%;
+    border:2px solid rgba(255,255,255,.6);
+    background:rgba(255,255,255,.16); color:white; font-size:26px;
+    cursor:pointer; backdrop-filter:blur(8px);
+    box-shadow:0 0 22px rgba(255,215,0,.45);
+  }
+
   .bubble {
     position:fixed; bottom:-80px; border-radius:50%;
     background:rgba(255,255,255,.18);
@@ -62,18 +71,19 @@
     line-height:1.85; margin:14px 0;
   }
 
-  /* Photo-r style */
   .photo {
-    width:100%;
-    max-width:420px;
-    border-radius:22px;
-    margin:20px auto;
-    display:block;
+    width:100%; max-width:420px; border-radius:22px;
+    margin:20px auto; display:block;
     border:3px solid rgba(255,255,255,.55);
     box-shadow:0 0 30px rgba(0,0,0,.35);
+    animation:photoIn 1.4s ease;
+  }
+  @keyframes photoIn {
+    from { opacity:0; transform:scale(.85) rotate(-3deg); }
+    to { opacity:1; transform:scale(1) rotate(0); }
   }
 
-  button {
+  button.mainBtn {
     margin-top:24px; padding:16px 38px; font-size:20px; font-weight:600;
     font-family:'Poppins',sans-serif; border:none; border-radius:50px;
     background:linear-gradient(90deg,#ffd700,#ff6ec7); color:white;
@@ -105,29 +115,30 @@
 </head>
 <body>
 
-<!-- Step 1 -->
+<!-- Gaan ta ekhane lukano ache, photo asle bajbe -->
+<audio id="song" src="song.mp3" loop preload="auto"></audio>
+<button id="musicBtn" onclick="toggleMusic()">🔇</button>
+
 <div class="screen active" id="step1">
   <div class="small">For My Friends</div>
   <h1>Ekta Surprise Ache</h1>
   <p>2026 sesh howar age, tomader jonno kichu bolte chai...</p>
-  <button onclick="goStep(2)">
+  <button class="mainBtn" onclick="goStep(2)">
     <img class="emoji" src="https://emojicdn.elk.sh/💌?style=apple" alt=""> Bhetore Jao
   </button>
 </div>
 
-<!-- Step 2 -->
 <div class="screen" id="step2">
   <h2>Wait wait... <img class="emoji" src="https://emojicdn.elk.sh/👀?style=apple" alt=""></h2>
   <p>
     Eto sohoje peye jaba naki?
     Age bolo, 2026-e amra kotota moja korechi?
   </p>
-  <button onclick="goStep(3)">Onek Onek Moja! <img class="emoji" src="https://emojicdn.elk.sh/🥳?style=apple" alt=""></button>
+  <button class="mainBtn" onclick="goStep(3)">Onek Onek Moja! <img class="emoji" src="https://emojicdn.elk.sh/🥳?style=apple" alt=""></button>
   <br>
-  <button onclick="goStep(3)">Aro Beshi Moja! <img class="emoji" src="https://emojicdn.elk.sh/🔥?style=apple" alt=""></button>
+  <button class="mainBtn" onclick="goStep(3)">Aro Beshi Moja! <img class="emoji" src="https://emojicdn.elk.sh/🔥?style=apple" alt=""></button>
 </div>
 
-<!-- Step 3 -->
 <div class="screen" id="step3">
   <h2>Ekta Choto Game <img class="emoji" src="https://emojicdn.elk.sh/🎮?style=apple" alt=""></h2>
   <p>Screen-e 5 ta heart-e click koro, taholei asol surprise khulbe!</p>
@@ -135,7 +146,6 @@
   <div id="heartGame"></div>
 </div>
 
-<!-- Step 4: Final Card -->
 <div class="screen" id="step4">
   <div class="small">Thank You <img class="emoji" src="https://emojicdn.elk.sh/✨?style=apple" alt=""></div>
   <h1>My Dear Friends</h1>
@@ -146,7 +156,6 @@
     <img class="emoji" src="https://emojicdn.elk.sh/🥹?style=apple" alt="">
   </p>
 
-  <!-- Wish line-er niche photo -->
   <img src="988680924532279323.jpg" alt="Our Photo" class="photo">
 
   <p>
@@ -198,6 +207,26 @@
     document.body.appendChild(img);
   }
 
+  const song = document.getElementById('song');
+  const musicBtn = document.getElementById('musicBtn');
+
+  function playSong() {
+    song.play().then(() => {
+      musicBtn.textContent = '🎵';
+    }).catch(() => {
+      musicBtn.textContent = '🔇';
+    });
+  }
+
+  function toggleMusic() {
+    if (song.paused) {
+      playSong();
+    } else {
+      song.pause();
+      musicBtn.textContent = '🔇';
+    }
+  }
+
   let heartsClicked = 0;
   let gameStarted = false;
 
@@ -206,6 +235,11 @@
     document.getElementById('step' + step).classList.add('active');
     window.scrollTo(0, 0);
     confetti({ particleCount:90, spread:80, origin:{ y:.65 } });
+
+    // Photo wala page aslei gaan bajbe
+    if (step === 4) {
+      playSong();
+    }
 
     if (step === 3 && !gameStarted) {
       gameStarted = true;
